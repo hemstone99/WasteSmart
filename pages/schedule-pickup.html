@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Pickup - WasteSmart</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-recycle"></i>
+                <span>WasteSmart</span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="schedule-pickup.html" class="nav-link active">Schedule Pickup</a>
+                <a href="pickup-history.html" class="nav-link">Pickup History</a>
+                <a href="eco-rewards.html" class="nav-link">Eco Rewards</a>
+                <div class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">Loading...</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown">
+                            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="schedule-pickup.html"><i class="fas fa-calendar-plus"></i> Schedule Pickup</a>
+                            <a href="pickup-history.html"><i class="fas fa-history"></i> Pickup History</a>
+                            <a href="eco-rewards.html"><i class="fas fa-trophy"></i> Eco Rewards</a>
+                            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Schedule Pickup Main Content -->
+    <main class="schedule-main">
+        <div class="schedule-container">
+            <div class="schedule-header">
+                <h1>Schedule Waste Pickup</h1>
+                <p>Book a collection for your recyclable and general waste</p>
+            </div>
+
+            <div class="schedule-wizard">
+                <!-- Step 1: Waste Types -->
+                <div class="wizard-step active" id="step1">
+                    <div class="step-header">
+                        <div class="step-number active">1</div>
+                        <div class="step-info">
+                            <h3>Select Waste Types</h3>
+                            <p>Choose the types of waste you want to dispose</p>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <div class="waste-selection-grid">
+                            <div class="waste-type-card" data-type="plastic">
+                                <div class="waste-icon">
+                                    <i class="fas fa-wine-bottle"></i>
+                                </div>
+                                <h4>Plastic</h4>
+                                <p>Bottles, containers, packaging</p>
+                                <div class="waste-points">+10 points</div>
+                                <div class="waste-price">KES 50</div>
+                            </div>
+                            <div class="waste-type-card" data-type="glass">
+                                <div class="waste-icon">
+                                    <i class="fas fa-glass-whiskey"></i>
+                                </div>
+                                <h4>Glass</h4>
+                                <p>Bottles, jars, containers</p>
+                                <div class="waste-points">+8 points</div>
+                                <div class="waste-price">KES 75</div>
+                            </div>
+                            <div class="waste-type-card" data-type="paper">
+                                <div class="waste-icon">
+                                    <i class="fas fa-newspaper"></i>
+                                </div>
+                                <h4>Paper</h4>
+                                <p>Newspapers, cardboard, office paper</p>
+                                <div class="waste-points">+5 points</div>
+                                <div class="waste-price">KES 40</div>
+                            </div>
+                            <div class="waste-type-card" data-type="organic">
+                                <div class="waste-icon">
+                                    <i class="fas fa-apple-alt"></i>
+                                </div>
+                                <h4>Organic</h4>
+                                <p>Food waste, garden waste</p>
+                                <div class="waste-points">+3 points</div>
+                                <div class="waste-price">KES 30</div>
+                            </div>
+                            <div class="waste-type-card" data-type="electronic">
+                                <div class="waste-icon">
+                                    <i class="fas fa-laptop"></i>
+                                </div>
+                                <h4>E-Waste</h4>
+                                <p>Electronics, batteries, devices</p>
+                                <div class="waste-points">+15 points</div>
+                                <div class="waste-price">KES 150</div>
+                            </div>
+                            <div class="waste-type-card" data-type="metal">
+                                <div class="waste-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <h4>Metal</h4>
+                                <p>Cans, foil, scrap metal</p>
+                                <div class="waste-points">+12 points</div>
+                                <div class="waste-price">KES 100</div>
+                            </div>
+                            <div class="waste-type-card" data-type="general">
+                                <div class="waste-icon">
+                                    <i class="fas fa-trash"></i>
+                                </div>
+                                <h4>General Waste</h4>
+                                <p>Non-recyclable materials</p>
+                                <div class="waste-points">+1 point</div>
+                                <div class="waste-price">KES 20</div>
+                            </div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn-secondary" onclick="location.href='dashboard.html'">Cancel</button>
+                            <button class="btn-primary" onclick="nextStep(2)">Continue</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Schedule Details -->
+                <div class="wizard-step" id="step2">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-info">
+                            <h3>Pickup Details</h3>
+                            <p>When and where should we collect your waste?</p>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="pickupDate">Pickup Date</label>
+                                <input type="date" id="pickupDate" min="">
+                            </div>
+                            <div class="form-group">
+                                <label for="pickupTime">Preferred Time</label>
+                                <select id="pickupTime">
+                                    <option value="08:00-10:00">Morning (8:00 AM - 10:00 AM)</option>
+                                    <option value="10:00-12:00">Late Morning (10:00 AM - 12:00 PM)</option>
+                                    <option value="12:00-14:00">Afternoon (12:00 PM - 2:00 PM)</option>
+                                    <option value="14:00-16:00">Late Afternoon (2:00 PM - 4:00 PM)</option>
+                                    <option value="16:00-18:00">Evening (4:00 PM - 6:00 PM)</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="pickupFrequency">Frequency</label>
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="frequency" value="once" checked>
+                                        <div class="option-content">
+                                            <i class="fas fa-calendar-day"></i>
+                                            <span>One-time Pickup</span>
+                                        </div>
+                                    </label>
+                                    <label class="frequency-option">
+                                        <input type="radio" name="frequency" value="weekly">
+                                        <div class="option-content">
+                                            <i class="fas fa-calendar-week"></i>
+                                            <span>Weekly</span>
+                                        </div>
+                                    </label>
+                                    <label class="frequency-option">
+                                        <input type="radio" name="frequency" value="biweekly">
+                                        <div class="option-content">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <span>Twice a Month</span>
+                                        </div>
+                                    </label>
+                                    <label class="frequency-option">
+                                        <input type="radio" name="frequency" value="monthly">
+                                        <div class="option-content">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Monthly</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="specialInstructions">Special Instructions</label>
+                                <textarea id="specialInstructions" rows="3" placeholder="Any special instructions for the collector..."></textarea>
+                            </div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn-secondary" onclick="prevStep(1)">Back</button>
+                            <button class="btn-primary" onclick="nextStep(3)">Continue</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Review & Confirm -->
+                <div class="wizard-step" id="step3">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-info">
+                            <h3>Review & Confirm</h3>
+                            <p>Review your pickup details and confirm booking</p>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <div class="review-summary">
+                            <div class="summary-card">
+                                <h4>Pickup Summary</h4>
+                                <div class="summary-details">
+                                    <div class="summary-item">
+                                        <span class="label">Waste Types:</span>
+                                        <span class="value" id="summaryWasteTypes">None selected</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Scheduled Date:</span>
+                                        <span class="value" id="summaryDate">Not set</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Time Slot:</span>
+                                        <span class="value" id="summaryTime">Not set</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Frequency:</span>
+                                        <span class="value" id="summaryFrequency">One-time</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Special Instructions:</span>
+                                        <span class="value" id="summaryInstructions">None</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="price-summary">
+                                <h4>Price Breakdown</h4>
+                                <div class="price-details">
+                                    <div class="price-item">
+                                        <span>Base Fee</span>
+                                        <span>KES 200</span>
+                                    </div>
+                                    <div class="price-item" id="wasteTypeCharges">
+                                        <!-- Waste type charges will be added here -->
+                                    </div>
+                                    <div class="price-item discount" id="subscriptionDiscount" style="display: none;">
+                                        <span>Subscription Discount</span>
+                                        <span>-KES 0</span>
+                                    </div>
+                                    <div class="price-total">
+                                        <span>Total Amount</span>
+                                        <span id="totalAmount">KES 200</span>
+                                    </div>
+                                    <div class="points-earned">
+                                        <i class="fas fa-trophy"></i>
+                                        You'll earn <span id="totalPoints">0</span> eco points
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn-secondary" onclick="prevStep(2)">Back</button>
+                            <button class="btn-primary" id="confirmBookingBtn" onclick="confirmBooking()">
+                                <i class="fas fa-check"></i>
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Booking Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Pickup Scheduled Successfully!</h2>
+            <p>Your waste pickup has been scheduled and confirmed.</p>
+            <div class="success-details">
+                <div class="detail-item">
+                    <span class="label">Pickup ID:</span>
+                    <span class="value" id="successPickupId">WS-001</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Scheduled Date:</span>
+                    <span class="value" id="successDate">Loading...</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Total Amount:</span>
+                    <span class="value" id="successAmount">KES 0</span>
+                </div>
+            </div>
+            <div class="success-actions">
+                <button class="btn-secondary" onclick="closeSuccessModal()">Schedule Another</button>
+                <button class="btn-primary" onclick="location.href='dashboard.html'">Go to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-recycle"></i>
+                        <span>WasteSmart</span>
+                    </div>
+                    <p class="footer-description">
+                        Making waste management simple, transparent, and eco-friendly for Kenyan communities.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="schedule-pickup.html">Schedule Pickup</a></li>
+                        <li><a href="pickup-history.html">Pickup History</a></li>
+                        <li><a href="eco-rewards.html">Eco Rewards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WasteSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/app.js"></script>
+    <script src="../js/pickups.js"></script>
+</body>
+</html>

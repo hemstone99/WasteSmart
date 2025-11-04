@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickup History - WasteSmart</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-recycle"></i>
+                <span>WasteSmart</span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="schedule-pickup.html" class="nav-link">Schedule Pickup</a>
+                <a href="pickup-history.html" class="nav-link active">Pickup History</a>
+                <a href="eco-rewards.html" class="nav-link">Eco Rewards</a>
+                <div class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">Loading...</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown">
+                            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="schedule-pickup.html"><i class="fas fa-calendar-plus"></i> Schedule Pickup</a>
+                            <a href="pickup-history.html"><i class="fas fa-history"></i> Pickup History</a>
+                            <a href="eco-rewards.html"><i class="fas fa-trophy"></i> Eco Rewards</a>
+                            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pickup History Main Content -->
+    <main class="history-main">
+        <div class="history-container">
+            <div class="history-header">
+                <h1>Pickup History</h1>
+                <p>Track all your waste collection requests and their status</p>
+            </div>
+
+            <!-- Filters and Search -->
+            <div class="history-filters">
+                <div class="filter-group">
+                    <label for="statusFilter">Filter by Status:</label>
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="dateFilter">Filter by Date:</label>
+                    <select id="dateFilter">
+                        <option value="all">All Time</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">Last 3 Months</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <input type="text" id="searchPickups" placeholder="Search pickups...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="history-stats">
+                <div class="stat-card">
+                    <div class="stat-icon completed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedCount">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon scheduled">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="scheduledCount">0</h3>
+                        <p>Scheduled</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon in-progress">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="progressCount">0</h3>
+                        <p>In Progress</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-list-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalCount">0</h3>
+                        <p>Total Pickups</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pickups List -->
+            <div class="pickups-list-section">
+                <div class="section-header">
+                    <h3>Your Pickup Requests</h3>
+                    <div class="export-actions">
+                        <button class="btn-secondary" onclick="exportToPDF()">
+                            <i class="fas fa-file-pdf"></i>
+                            Export PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pickups-table-container">
+                    <table class="pickups-table">
+                        <thead>
+                            <tr>
+                                <th>Pickup ID</th>
+                                <th>Date & Time</th>
+                                <th>Waste Types</th>
+                                <th>Status</th>
+                                <th>Amount</th>
+                                <th>Points</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pickupsTableBody">
+                            <!-- Pickups will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>No Pickup History</h3>
+                    <p>You haven't scheduled any waste pickups yet.</p>
+                    <button class="btn-primary" onclick="location.href='schedule-pickup.html'">
+                        <i class="fas fa-plus"></i>
+                        Schedule Your First Pickup
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p>Loading your pickup history...</p>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination" style="display: none;">
+                    <button class="pagination-btn" id="prevPage" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                        Previous
+                    </button>
+                    <div class="page-info">
+                        Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+                    </div>
+                    <button class="pagination-btn" id="nextPage" disabled>
+                        Next
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pickup Details Modal -->
+            <div id="pickupDetailsModal" class="modal">
+                <div class="modal-content large-modal">
+                    <span class="close" onclick="closePickupDetails()">&times;</span>
+                    <h2>Pickup Details</h2>
+                    <div id="pickupDetailsContent">
+                        <!-- Details will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-recycle"></i>
+                        <span>WasteSmart</span>
+                    </div>
+                    <p class="footer-description">
+                        Making waste management simple, transparent, and eco-friendly for Kenyan communities.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="schedule-pickup.html">Schedule Pickup</a></li>
+                        <li><a href="pickup-history.html">Pickup History</a></li>
+                        <li><a href="eco-rewards.html">Eco Rewards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WasteSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/app.js"></script>
+    <script src="../js/pickups.js"></script>
+</body>
+</html>

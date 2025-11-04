@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Rewards - WasteSmart</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-recycle"></i>
+                <span>WasteSmart</span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="schedule-pickup.html" class="nav-link">Schedule Pickup</a>
+                <a href="pickup-history.html" class="nav-link">Pickup History</a>
+                <a href="eco-rewards.html" class="nav-link active">Eco Rewards</a>
+                <div class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">Loading...</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown">
+                            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="schedule-pickup.html"><i class="fas fa-calendar-plus"></i> Schedule Pickup</a>
+                            <a href="pickup-history.html"><i class="fas fa-history"></i> Pickup History</a>
+                            <a href="eco-rewards.html"><i class="fas fa-trophy"></i> Eco Rewards</a>
+                            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Eco Rewards Main Content -->
+    <main class="rewards-main">
+        <div class="rewards-container">
+            <!-- Points Overview -->
+            <section class="points-overview">
+                <div class="points-card">
+                    <div class="points-header">
+                        <h1>Your Eco Rewards</h1>
+                        <p>Earn points for recycling and redeem exciting rewards</p>
+                    </div>
+                    <div class="points-balance">
+                        <div class="balance-card">
+                            <div class="balance-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="balance-info">
+                                <span class="balance-label">Total Points</span>
+                                <span class="balance-amount" id="totalPointsBalance">0</span>
+                            </div>
+                        </div>
+                        <div class="balance-card">
+                            <div class="balance-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="balance-info">
+                                <span class="balance-label">Available for Redemption</span>
+                                <span class="balance-amount" id="availablePoints">0</span>
+                            </div>
+                        </div>
+                        <div class="balance-card">
+                            <div class="balance-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="balance-info">
+                                <span class="balance-label">Points Expiring Soon</span>
+                                <span class="balance-amount" id="expiringPoints">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Earn Points -->
+            <section class="earn-points-section">
+                <h2>How to Earn Points</h2>
+                <div class="earn-points-grid">
+                    <div class="earn-card">
+                        <div class="earn-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h3>Recycle Waste</h3>
+                        <p>Earn points for every kilogram of waste you recycle</p>
+                        <div class="earn-points">+10-50 points</div>
+                    </div>
+                    <div class="earn-card">
+                        <div class="earn-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3>Regular Pickups</h3>
+                        <p>Get bonus points for consistent weekly pickups</p>
+                        <div class="earn-points">+25 points/week</div>
+                    </div>
+                    <div class="earn-card">
+                        <div class="earn-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Refer Friends</h3>
+                        <p>Earn points when your friends join WasteSmart</p>
+                        <div class="earn-points">+100 points/friend</div>
+                    </div>
+                    <div class="earn-card">
+                        <div class="earn-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Special Events</h3>
+                        <p>Participate in community cleanups and events</p>
+                        <div class="earn-points">+200 points/event</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Available Rewards -->
+            <section class="rewards-section">
+                <div class="section-header">
+                    <h2>Available Rewards</h2>
+                    <p>Redeem your points for amazing benefits and discounts</p>
+                </div>
+                <div class="rewards-grid">
+                    <!-- Discount Vouchers -->
+                    <div class="reward-category">
+                        <h3>Discount Vouchers</h3>
+                        <div class="rewards-list">
+                            <div class="reward-card" data-points="500">
+                                <div class="reward-icon">
+                                    <i class="fas fa-tags"></i>
+                                </div>
+                                <div class="reward-info">
+                                    <h4>50% Off Next Pickup</h4>
+                                    <p>Get half price on your next waste collection</p>
+                                </div>
+                                <div class="reward-points">
+                                    <span>500 points</span>
+                                    <button class="btn-redeem" onclick="redeemReward(1)">Redeem</button>
+                                </div>
+                            </div>
+                            <div class="reward-card" data-points="300">
+                                <div class="reward-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="reward-info">
+                                    <h4>25% Off Any Pickup</h4>
+                                    <p>Quarter discount on any scheduled pickup</p>
+                                </div>
+                                <div class="reward-points">
+                                    <span>300 points</span>
+                                    <button class="btn-redeem" onclick="redeemReward(2)">Redeem</button>
+                                </div>
+                            </div>
+                            <div class="reward-card" data-points="200">
+                                <div class="reward-icon">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <div class="reward-info">
+                                    <h4>Free Pickup Voucher</h4>
+                                    <p>One free waste collection service</p>
+                                </div>
+                                <div class="reward-points">
+                                    <span>200 points</span>
+                                    <button class="btn-redeem" onclick="redeemReward(3)">Redeem</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partner Offers -->
+                    <div class="reward-category">
+                        <h3>Partner Offers</h3>
+                        <div class="rewards-list">
+                            <div class="reward-card" data-points="1000">
+                                <div class="reward-icon">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <div class="reward-info">
+                                    <h4>Nakumatt Voucher</h4>
+                                    <p>KES 500 shopping voucher at Nakumatt</p>
+                                </div>
+                                <div class="reward-points">
+                                    <span>1000 points</span>
+                                    <button class="btn-redeem" onclick="redeemReward(4)">Redeem</button>
+                                </div>
+                            </div>
+                            <div class="reward-card" data-points="800">
+                                <div class="reward-icon">
+                                    <i class="fas fa-coffee"></i>
+                                </div>
+                                <div class="reward-info">
+                                    <h4>Java House Coupon</h4>
+                                    <p>Free coffee and pastry at Java House</p>
+                                </div>
+                                <div class="reward-points">
+                                    <span>800 points</span>
+                                    <button class="btn-redeem" onclick="redeemReward(5)">Redeem</button>
+                                </div>
+                            </div>
+                            <div class="reward-card" data-points="600">
+                                <div class="reward-icon">
+                                    <i class="fas fa-film"></i>
+                                </div>
+                                <div class="reward-info">
+                                    <h4>Cinema Tickets</h4>
+                                    <p>2 movie tickets at your local cinema</p>
+                                </div>
+                                <div class="reward-points">
+                                    <span>600 points</span>
+                                    <button class="btn-redeem" onclick="redeemReward(6)">Redeem</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eco Products -->
+                    <div class="reward-category">
+                        <h3>Eco Products</h3>
+                        <div class="rewards-list">
+                            <div class="reward-card" data-points="1500">
+                                <div class="reward-icon">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <div class="reward-info">
+                                    <h4>Reusable Shopping Bag</h4>
+                                    <p>Premium eco-friendly shopping bag</p>
+                                </div>
+                                <div class="reward-points">
+                                    <span>1500 points</span>
+                                    <button class="btn-redeem" onclick="redeemReward(7)">Redeem</button>
+                                </div>
+                            </div>
+                            <div class="reward-card" data-points="1200">
+                                <div class="reward-icon">
+                                    <i class="fas fa-wine-bottle"></i>
+                                </div>
+                                <div class="reward-info">
+                                    <h4>Stainless Steel Bottle</h4>
+                                    <p>Keep your drinks hot or cold for hours</p>
+                                </div>
+                                <div class="reward-points">
+                                    <span>1200 points</span>
+                                    <button class="btn-redeem" onclick="redeemReward(8)">Redeem</button>
+                                </div>
+                            </div>
+                            <div class="reward-card" data-points="800">
+                                <div class="reward-icon">
+                                    <i class="fas fa-mug-hot"></i>
+                                </div>
+                                <div class="reward-info">
+                                    <h4>Bamboo Coffee Cup</h4>
+                                    <p>Sustainable and reusable coffee cup</p>
+                                </div>
+                                <div class="reward-points">
+                                    <span>800 points</span>
+                                    <button class="btn-redeem" onclick="redeemReward(9)">Redeem</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Points History -->
+            <section class="points-history-section">
+                <div class="section-header">
+                    <h2>Points History</h2>
+                    <p>Track how you've earned and spent your points</p>
+                </div>
+                <div class="history-filters">
+                    <select id="historyFilter">
+                        <option value="all">All Transactions</option>
+                        <option value="earned">Points Earned</option>
+                        <option value="redeemed">Points Redeemed</option>
+                        <option value="expired">Points Expired</option>
+                    </select>
+                </div>
+                <div class="points-history-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Points</th>
+                                <th>Balance</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pointsHistoryBody">
+                            <!-- Points history will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="pointsEmptyState" style="display: none;">
+                    <i class="fas fa-history"></i>
+                    <p>No points history available</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Redemption Modal -->
+    <div id="redemptionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRedemptionModal()">&times;</span>
+            <div class="redemption-header">
+                <i class="fas fa-gift"></i>
+                <h2>Redeem Reward</h2>
+            </div>
+            <div id="redemptionContent">
+                <!-- Redemption details will be loaded here -->
+            </div>
+            <div class="redemption-actions">
+                <button class="btn-secondary" onclick="closeRedemptionModal()">Cancel</button>
+                <button class="btn-primary" id="confirmRedemptionBtn" onclick="confirmRedemption()">
+                    Confirm Redemption
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-recycle"></i>
+                        <span>WasteSmart</span>
+                    </div>
+                    <p class="footer-description">
+                        Making waste management simple, transparent, and eco-friendly for Kenyan communities.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="schedule-pickup.html">Schedule Pickup</a></li>
+                        <li><a href="pickup-history.html">Pickup History</a></li>
+                        <li><a href="eco-rewards.html">Eco Rewards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WasteSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/app.js"></script>
+    <script src="../js/rewards.js"></script>
+</body>
+</html>

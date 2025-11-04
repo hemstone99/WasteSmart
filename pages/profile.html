@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - WasteSmart</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-recycle"></i>
+                <span>WasteSmart</span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="schedule-pickup.html" class="nav-link">Schedule Pickup</a>
+                <a href="pickup-history.html" class="nav-link">Pickup History</a>
+                <a href="eco-rewards.html" class="nav-link">Eco Rewards</a>
+                <div class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">Loading...</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown">
+                            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="schedule-pickup.html"><i class="fas fa-calendar-plus"></i> Schedule Pickup</a>
+                            <a href="pickup-history.html"><i class="fas fa-history"></i> Pickup History</a>
+                            <a href="eco-rewards.html"><i class="fas fa-trophy"></i> Eco Rewards</a>
+                            <a href="profile.html" class="active"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Main Content -->
+    <main class="profile-main">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1>My Profile</h1>
+                <p>Manage your account settings and preferences</p>
+            </div>
+
+            <div class="profile-content">
+                <!-- Profile Overview -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-user-circle"></i> Personal Information</h2>
+                        <button class="btn-secondary" onclick="enableEdit('personal')">
+                            <i class="fas fa-edit"></i>
+                            Edit
+                        </button>
+                    </div>
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <div class="avatar-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="avatar-actions">
+                                <button class="btn-action" onclick="changeAvatar()">
+                                    <i class="fas fa-camera"></i>
+                                    Change Photo
+                                </button>
+                            </div>
+                        </div>
+                        <form id="personalForm" class="profile-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" value="John Doe" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" value="john.doe@example.com" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" value="+254712345678" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="idNumber">ID Number</label>
+                                    <input type="text" id="idNumber" value="12345678" disabled>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="address">Address</label>
+                                    <textarea id="address" rows="3" disabled>123 Main Street, Nairobi, Kenya</textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions" id="personalActions" style="display: none;">
+                                <button type="button" class="btn-secondary" onclick="cancelEdit('personal')">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="btn-primary">
+                                    Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Location Settings -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-map-marker-alt"></i> Location & Pickup Settings</h2>
+                    </div>
+                    <div class="profile-card">
+                        <div class="location-map">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map"></i>
+                                <p>Interactive Map</p>
+                                <small>Your pickup location will be shown here</small>
+                            </div>
+                        </div>
+                        <form id="locationForm" class="profile-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="pickupLocation">Pickup Location</label>
+                                    <input type="text" id="pickupLocation" value="123 Main Street, Nairobi" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gpsCoordinates">GPS Coordinates</label>
+                                    <input type="text" id="gpsCoordinates" value="-1.2921, 36.8219" disabled>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="locationInstructions">Special Location Instructions</label>
+                                    <textarea id="locationInstructions" rows="2" disabled>Gate code: 1234. Please ring bell.</textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="enableEdit('location')">
+                                    <i class="fas fa-edit"></i>
+                                    Edit Location
+                                </button>
+                                <button type="button" class="btn-primary" onclick="useCurrentLocation()">
+                                    <i class="fas fa-location-arrow"></i>
+                                    Use Current Location
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Subscription & Billing -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-credit-card"></i> Subscription & Billing</h2>
+                    </div>
+                    <div class="profile-card">
+                        <div class="subscription-info">
+                            <div class="subscription-badge premium">
+                                <i class="fas fa-crown"></i>
+                                <span>Premium Plan</span>
+                            </div>
+                            <div class="subscription-details">
+                                <div class="detail-item">
+                                    <span class="label">Plan Type:</span>
+                                    <span class="value">Premium Monthly</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Monthly Cost:</span>
+                                    <span class="value">KES 1,600</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Next Billing:</span>
+                                    <span class="value">February 15, 2024</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Status:</span>
+                                    <span class="value status-active">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="billing-actions">
+                            <button class="btn-secondary" onclick="changeSubscription()">
+                                <i class="fas fa-sync"></i>
+                                Change Plan
+                            </button>
+                            <button class="btn-primary" onclick="viewBillingHistory()">
+                                <i class="fas fa-receipt"></i>
+                                Billing History
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-wallet"></i> Payment Methods</h2>
+                    </div>
+                    <div class="profile-card">
+                        <div class="payment-methods">
+                            <div class="payment-method active">
+                                <div class="method-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h4>M-Pesa</h4>
+                                    <p>+254 712 345 678</p>
+                                    <span class="method-default">Default</span>
+                                </div>
+                                <div class="method-actions">
+                                    <button class="btn-action" onclick="editPaymentMethod(1)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="payment-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h4>Credit Card</h4>
+                                    <p>Visa •••• 1234</p>
+                                </div>
+                                <div class="method-actions">
+                                    <button class="btn-action" onclick="editPaymentMethod(2)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action danger" onclick="removePaymentMethod(2)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-actions">
+                            <button class="btn-primary" onclick="addPaymentMethod()">
+                                <i class="fas fa-plus"></i>
+                                Add Payment Method
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Preferences -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-bell"></i> Notification Preferences</h2>
+                    </div>
+                    <div class="profile-card">
+                        <form id="notificationsForm" class="preferences-form">
+                            <div class="preference-group">
+                                <h4>Pickup Notifications</h4>
+                                <div class="preference-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="pickup_reminders" checked>
+                                        <span class="checkmark"></span>
+                                        Pickup Reminders
+                                        <small>Get reminded before scheduled pickups</small>
+                                    </label>
+                                </div>
+                                <div class="preference-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="collector_updates" checked>
+                                        <span class="checkmark"></span>
+                                        Collector Updates
+                                        <small>Real-time updates from your collector</small>
+                                    </label>
+                                </div>
+                                <div class="preference-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="pickup_completed" checked>
+                                        <span class="checkmark"></span>
+                                        Pickup Completed
+                                        <small>Notifications when pickup is completed</small>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="preference-group">
+                                <h4>Payment Notifications</h4>
+                                <div class="preference-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="payment_reminders" checked>
+                                        <span class="checkmark"></span>
+                                        Payment Reminders
+                                        <small>Reminders for upcoming payments</small>
+                                    </label>
+                                </div>
+                                <div class="preference-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="payment_receipts" checked>
+                                        <span class="checkmark"></span>
+                                        Payment Receipts
+                                        <small>Receive payment confirmation receipts</small>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="preference-group">
+                                <h4>Promotional Notifications</h4>
+                                <div class="preference-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="promotional_emails" checked>
+                                        <span class="checkmark"></span>
+                                        Email Newsletters
+                                        <small>Receive updates about new features and offers</small>
+                                    </label>
+                                </div>
+                                <div class="preference-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="sms_promotions">
+                                        <span class="checkmark"></span>
+                                        SMS Promotions
+                                        <small>Special offers via SMS</small>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">
+                                    Save Preferences
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-shield-alt"></i> Security</h2>
+                    </div>
+                    <div class="profile-card">
+                        <div class="security-settings">
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Password</h4>
+                                    <p>Last changed 3 months ago</p>
+                                </div>
+                                <button class="btn-secondary" onclick="changePassword()">
+                                    Change Password
+                                </button>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Two-Factor Authentication</h4>
+                                    <p>Add an extra layer of security to your account</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="twoFactorToggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Login Activity</h4>
+                                    <p>View your recent account activity</p>
+                                </div>
+                                <button class="btn-secondary" onclick="viewLoginActivity()">
+                                    View Activity
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Actions -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cog"></i> Account Actions</h2>
+                    </div>
+                    <div class="profile-card">
+                        <div class="account-actions">
+                            <div class="action-item">
+                                <div class="action-info">
+                                    <h4>Download My Data</h4>
+                                    <p>Get a copy of your personal data</p>
+                                </div>
+                                <button class="btn-secondary" onclick="downloadData()">
+                                    <i class="fas fa-download"></i>
+                                    Download
+                                </button>
+                            </div>
+                            <div class="action-item">
+                                <div class="action-info">
+                                    <h4>Delete Account</h4>
+                                    <p>Permanently delete your account and all data</p>
+                                </div>
+                                <button class="btn-danger" onclick="deleteAccount()">
+                                    <i class="fas fa-trash"></i>
+                                    Delete Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePasswordModal()">&times;</span>
+            <h2>Change Password</h2>
+            <form id="passwordForm" class="auth-form">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required>
+                    <div class="password-strength">
+                        <div class="strength-bar"></div>
+                        <span class="strength-text">Password strength</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closePasswordModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Change Password
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Payment Method Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2>Add Payment Method</h2>
+            <form id="paymentForm" class="auth-form">
+                <div class="form-group">
+                    <label for="paymentType">Payment Method</label>
+                    <select id="paymentType" required>
+                        <option value="">Select Method</option>
+                        <option value="mpesa">M-Pesa</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+                </div>
+                <div id="mpesaFields" class="payment-fields">
+                    <div class="form-group">
+                        <label for="mpesaPhone">Phone Number</label>
+                        <input type="tel" id="mpesaPhone" placeholder="+254 XXX XXX XXX">
+                    </div>
+                </div>
+                <div id="cardFields" class="payment-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiryDate">Expiry Date</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardholderName">Cardholder Name</label>
+                        <input type="text" id="cardholderName" placeholder="John Doe">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closePaymentModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Add Payment Method
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-recycle"></i>
+                        <span>WasteSmart</span>
+                    </div>
+                    <p class="footer-description">
+                        Making waste management simple, transparent, and eco-friendly for Kenyan communities.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="schedule-pickup.html">Schedule Pickup</a></li>
+                        <li><a href="pickup-history.html">Pickup History</a></li>
+                        <li><a href="eco-rewards.html">Eco Rewards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WasteSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/app.js"></script>
+    <script src="../js/profile.js"></script>
+</body>
+</html>

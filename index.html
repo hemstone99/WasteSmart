@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteSmart - Clean Homes, Greener Communities</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-recycle"></i>
+                <span>WasteSmart</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <div class="nav-auth" id="navAuth">
+                    <button class="btn-login" onclick="openLoginModal()">Login</button>
+                    <button class="btn-register" onclick="openRegisterModal()">Sign Up</button>
+                </div>
+                <div class="nav-user" id="navUser" style="display: none;">
+                    <div class="user-menu">
+                        <span id="userName">John Doe</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown">
+                            <a href="pages/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="pages/schedule-pickup.html"><i class="fas fa-calendar-plus"></i> Schedule Pickup</a>
+                            <a href="pages/pickup-history.html"><i class="fas fa-history"></i> Pickup History</a>
+                            <a href="pages/eco-rewards.html"><i class="fas fa-trophy"></i> Eco Rewards</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Smart Waste Management
+                    <span class="highlight">For a Cleaner Kenya</span>
+                </h1>
+                <p class="hero-description">
+                    Schedule waste pickups, earn eco-points, and contribute to a greener environment. 
+                    Join thousands of Kenyans making waste management simple and rewarding.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="openRegisterModal()">
+                        <i class="fas fa-play-circle"></i>
+                        Get Started
+                    </button>
+                    <button class="btn-secondary" onclick="scrollToSection('how-it-works')">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="usersCount">0</span>
+                        <span class="stat-label">Happy Users</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="pickupsCount">0</span>
+                        <span class="stat-label">Pickups Completed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="recycledCount">0</span>
+                        <span class="stat-label">KG Recycled</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card card-1">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Easy Scheduling</span>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>M-Pesa Payments</span>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-trophy"></i>
+                    <span>Earn Rewards</span>
+                </div>
+                <img src="images/hero-app.png" alt="WasteSmart App" class="app-mockup">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose WasteSmart?</h2>
+                <p>We make waste management simple, transparent, and rewarding</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Easy Scheduling</h3>
+                    <p>Schedule pickups in seconds with our intuitive mobile app. Choose daily, weekly, or on-demand services.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Real-time Tracking</h3>
+                    <p>Track your collector's location and get real-time ETA updates for your scheduled pickups.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>M-Pesa Integration</h3>
+                    <p>Seamless payments via M-Pesa. Pay for services and earn receipts automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Eco Rewards</h3>
+                    <p>Earn points for recycling and redeem them for discounts, vouchers, and special rewards.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Smart Analytics</h3>
+                    <p>Track your environmental impact with detailed reports on waste reduction and recycling.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Community Impact</h3>
+                    <p>Join a community of environmentally conscious Kenyans making a real difference.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How WasteSmart Works</h2>
+                <p>Get started in 4 simple steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Sign Up & Set Location</h3>
+                        <p>Create your account and set your pickup location using GPS or Google Maps.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Schedule Pickup</h3>
+                        <p>Choose waste types, pickup frequency, and schedule your collection.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Track & Pay</h3>
+                        <p>Track collector's ETA and pay securely via M-Pesa when pickup is completed.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Earn Rewards</h3>
+                        <p>Collect eco-points for proper waste sorting and redeem exciting rewards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waste Types Section -->
+    <section class="waste-types">
+        <div class="container">
+            <div class="section-header">
+                <h2>We Handle All Waste Types</h2>
+                <p>Proper sorting helps maximize recycling and environmental impact</p>
+            </div>
+            <div class="waste-grid">
+                <div class="waste-card plastic">
+                    <div class="waste-icon">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <h3>Plastic</h3>
+                    <p>Bottles, containers, packaging</p>
+                    <span class="waste-points">+10 points</span>
+                </div>
+                <div class="waste-card glass">
+                    <div class="waste-icon">
+                        <i class="fas fa-glass-whiskey"></i>
+                    </div>
+                    <h3>Glass</h3>
+                    <p>Bottles, jars, containers</p>
+                    <span class="waste-points">+8 points</span>
+                </div>
+                <div class="waste-card paper">
+                    <div class="waste-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Paper</h3>
+                    <p>Newspapers, cardboard, office paper</p>
+                    <span class="waste-points">+5 points</span>
+                </div>
+                <div class="waste-card organic">
+                    <div class="waste-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Organic</h3>
+                    <p>Food waste, garden waste</p>
+                    <span class="waste-points">+3 points</span>
+                </div>
+                <div class="waste-card electronic">
+                    <div class="waste-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>E-Waste</h3>
+                    <p>Electronics, batteries, devices</p>
+                    <span class="waste-points">+15 points</span>
+                </div>
+                <div class="waste-card metal">
+                    <div class="waste-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Metal</h3>
+                    <p>Cans, foil, scrap metal</p>
+                    <span class="waste-points">+12 points</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Affordable Pricing Plans</h2>
+                <p>Choose the plan that works best for your needs</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Basic</h3>
+                        <div class="price">
+                            <span class="currency">KES</span>
+                            <span class="amount">200</span>
+                            <span class="period">per pickup</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> On-demand pickups</li>
+                        <li><i class="fas fa-check"></i> Basic waste sorting</li>
+                        <li><i class="fas fa-check"></i> M-Pesa payments</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                        <li><i class="fas fa-times"></i> Priority scheduling</li>
+                        <li><i class="fas fa-times"></i> Advanced analytics</li>
+                    </ul>
+                    <button class="btn-pricing" onclick="openRegisterModal()">Get Started</button>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3>Premium</h3>
+                        <div class="price">
+                            <span class="currency">KES</span>
+                            <span class="amount">1,600</span>
+                            <span class="period">per month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Weekly pickups</li>
+                        <li><i class="fas fa-check"></i> All waste types</li>
+                        <li><i class="fas fa-check"></i> 20% discount</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Advanced analytics</li>
+                        <li><i class="fas fa-check"></i> Double eco-points</li>
+                    </ul>
+                    <button class="btn-pricing primary" onclick="openRegisterModal()">Get Premium</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Commercial</h3>
+                        <div class="price">
+                            <span class="currency">KES</span>
+                            <span class="amount">3,500</span>
+                            <span class="period">per month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Daily pickups</li>
+                        <li><i class="fas fa-check"></i> All waste types</li>
+                        <li><i class="fas fa-check"></i> 30% discount</li>
+                        <li><i class="fas fa-check"></i> Dedicated support</li>
+                        <li><i class="fas fa-check"></i> Custom analytics</li>
+                        <li><i class="fas fa-check"></i> Triple eco-points</li>
+                    </ul>
+                    <button class="btn-pricing" onclick="openRegisterModal()">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Make a Difference?</h2>
+                <p>Join thousands of Kenyans who are transforming waste management and creating cleaner communities.</p>
+                <button class="btn-primary large" onclick="openRegisterModal()">
+                    <i class="fas fa-user-plus"></i>
+                    Start Your Journey Today
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-recycle"></i>
+                        <span>WasteSmart</span>
+                    </div>
+                    <p class="footer-description">
+                        Making waste management simple, transparent, and eco-friendly for Kenyan communities.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Residential Pickup</a></li>
+                        <li><a href="#">Commercial Pickup</a></li>
+                        <li><a href="#">Recycling Services</a></li>
+                        <li><a href="#">E-Waste Management</a></li>
+                        <li><a href="#">Community Cleanups</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                        <p><i class="fas fa-phone"></i> +254 700 123 456</p>
+                        <p><i class="fas fa-envelope"></i> hello@wastesmart.co.ke</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WasteSmart. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+            </form>
+            <div class="auth-switch">
+                <p>Don't have an account? <a href="#" onclick="switchToRegister()">Sign up here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Join WasteSmart</h2>
+            <form id="registerForm" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Phone Number</label>
+                        <input type="tel" id="registerPhone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">I am a:</label>
+                    <select id="userRole" required>
+                        <option value="">Select Role</option>
+                        <option value="resident">Household Resident</option>
+                        <option value="collector">Waste Collector</option>
+                        <option value="business">Business Owner</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+            </form>
+            <div class="auth-switch">
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/mock-api.js"></script>
+</body>
+</html>
